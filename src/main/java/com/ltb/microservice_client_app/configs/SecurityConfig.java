@@ -23,7 +23,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/register").permitAll()
                         .anyRequest().authenticated())
-                .formLogin(login -> login.loginPage("/login").permitAll());
+                .formLogin(login -> login.loginPage("/login")
+                        .defaultSuccessUrl("/items", true)
+                        .permitAll());
 
         return http.build();
     }

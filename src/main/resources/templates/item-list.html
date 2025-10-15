@@ -24,7 +24,12 @@
             <th scope="row" th:text="${item.id}"></th>
             <td th:text="${item.name}"></td>
             <td th:text="${item.description}"></td>
-            <td><a th:href="@{/cart/userId}" class="btn btn-primary">Add</a></td>
+            <td>
+                <form th:action="@{/cart/add}" method="post" style="display:inline;">
+                    <input type="hidden" name="itemId" th:value="${item.id}" />
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>

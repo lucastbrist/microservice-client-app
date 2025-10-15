@@ -1,14 +1,23 @@
 package com.ltb.microservice_client_app.controllers;
 
+import com.ltb.microservice_client_app.models.CartItem;
 import com.ltb.microservice_client_app.models.User;
+import com.ltb.microservice_client_app.services.CartService;
 import com.ltb.microservice_client_app.services.ItemService;
+import com.ltb.microservice_client_app.services.MyUserDetailsService;
 import com.ltb.microservice_client_app.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.security.Principal;
+import java.util.List;
 
 @Controller
 public class ViewController {
@@ -18,6 +27,12 @@ public class ViewController {
 
     @Autowired
     UserService userService;
+
+    @Autowired
+    CartService cartService;
+
+    @Autowired
+    MyUserDetailsService userDetailsService;
 
     @GetMapping("/items")
     public String displayItems(Model model) {
@@ -43,8 +58,18 @@ public class ViewController {
     }
 
     @GetMapping("/cart")
-    public String showCart() {
+    public String showCart(@AuthenticationPrincipal UserDetails userDetails, Model model) {
+
+        List<CartItem> items = cartService.getCart((userDetails.getUsername())).getItems();
+        model.addAttribute("items", items);
         return "cart";
     }
+
+    @PostMapping("/cart/add")
+    public String addToCart(@AuthenticationPrincipal UserDetails userDetails, Long cartItemId) {
+        cartService.addCartItem(userDetails.getUsername(), cartItemId);
+        return "redirect:/cart";
+    }
+
 
 }
