@@ -47,10 +47,28 @@ public class ViewController {
         return "register";
     }
 
+
     @PostMapping("/register")
-    public void register(@ModelAttribute("newUser") User newUser) {
-        userService.createNewUser(newUser);
+    public String register(@ModelAttribute("newUser") User newUser, Model model) {
+        try {
+            User created = userService.createNewUser(newUser);
+            if (created != null) {
+                model.addAttribute("username", created.getUsername());
+                return "register-success";
+            } else {
+                model.addAttribute("errorMessage", "Account registration failed. Please try again.");
+                return "register-failure";
+            }
+        } catch (Exception e) {
+            model.addAttribute("errorMessage", e.getMessage());
+            return "register-failure";
+        }
     }
+
+//    @PostMapping("/register")
+//    public void register(@ModelAttribute("newUser") User newUser) {
+//        userService.createNewUser(newUser);
+//    }
 
     @GetMapping("/login")
     public String showLoginPage() {

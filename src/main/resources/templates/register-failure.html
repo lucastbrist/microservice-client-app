@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Registration Failed</title>
+</head>
+<body>
+<div align="center">
+    <h1>Registration Failed</h1>
+    <p th:text="${errorMessage}">An unknown error occurred. Please try again.</p>
+    <a th:href="@{/register}">Try Again</a>
+</div>
+</body>
+</html>

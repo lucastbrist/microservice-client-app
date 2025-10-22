@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+<div th:fragment="navbar">
+    <nav class="navbar navbar-light bg-light">
+        <a class="navbar-brand" href="/">Microservices Demo</a>
+
+        <div class="d-flex">
+            <form th:if="${#authorization.expression('isAuthenticated()')}"
+                  th:action="@{/logout}" method="post" class="ms-2">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit" class="btn btn-outline-danger">Logout</button>
+            </form>
+
+            <!-- Optional: show login link when anonymous -->
+            <a th:if="${#authorization.expression('!isAuthenticated()')}"
+               th:href="@{/login}" class="btn btn-outline-primary ms-2">Login</a>
+        </div>
+    </nav>
+</div>
+</body>
+</html>
