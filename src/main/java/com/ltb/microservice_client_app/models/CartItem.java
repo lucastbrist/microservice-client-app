@@ -12,5 +12,7 @@ public class CartItem {
     @JsonProperty("cartItemId")
     private Long id;
     private Long itemId;
+    private String name;
+    private String description;
     private Integer amount;
 }

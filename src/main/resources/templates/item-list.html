@@ -17,16 +17,13 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:if="${items.empty}">
-            <td>0</td>
-        </tr>
         <tr th:each="item : ${items}">
             <th scope="row" th:text="${item.id}"></th>
             <td th:text="${item.name}"></td>
             <td th:text="${item.description}"></td>
             <td>
                 <form th:action="@{/cart/add}" method="post" style="display:inline;">
-                    <input type="hidden" name="itemId" th:value="${item.id}" />
+                    <input type="hidden" name="cartItemId" th:value="${item.id}" />
                     <button type="submit" class="btn btn-primary">Add</button>
                 </form>
             </td>

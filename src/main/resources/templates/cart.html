@@ -10,11 +10,11 @@
 <div class="container mt-5">
     <h2 class="mb-4">Your Cart</h2>
 
-    <div th:if="${items.empty}">
-        <td colspan="4">Your cart is empty.</td>
-    </div>
+<!--    <div th:if="${items.empty}">-->
+<!--        <td colspan="4">Your cart is empty.</td>-->
+<!--    </div>-->
 
-    <div th:unless="${!items.empty}">
+<!--    <div th:unless="${!items.empty}">-->
     <table class="table">
         <thead>
         <tr>
@@ -31,18 +31,18 @@
             <td th:text="${cartItem.amount}"></td>
             <td>
                 <form th:action="@{/cart/add}" method="post" style="display: inline;">
-                    <input type="hidden" name="cartItemId" th:value="${cartItem.id}"/>
+                    <input type="hidden" name="cartItemId" th:value="${cartItem.itemId}"/>
                     <button type="submit" class="btn btn-success btn-sm">+</button>
                 </form>
                 <form th:action="@{/cart/minus}" method="post" style="display: inline;">
-                    <input type="hidden" name="cartItemId" th:value="${cartItem.id}"/>
+                    <input type="hidden" name="cartItemId" th:value="${cartItem.itemId}"/>
                     <button type="submit" class="btn btn-danger btn-sm">-</button>
                 </form>
             </td>
         </tr>
         </tbody>
     </table>
-    </div>
+<!--    </div>-->
 
     <a href="/items" class="btn btn-primary">Continue Browsing</a>
 </div>

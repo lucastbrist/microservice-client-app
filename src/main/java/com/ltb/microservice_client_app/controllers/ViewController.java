@@ -59,8 +59,7 @@ public class ViewController {
 
     @GetMapping("/cart")
     public String showCart(@AuthenticationPrincipal UserDetails userDetails, Model model) {
-
-        List<CartItem> items = cartService.getCart((userDetails.getUsername())).getItems();
+        List<CartItem> items = cartService.enrichCart((userDetails.getUsername()));
         model.addAttribute("items", items);
         return "cart";
     }
@@ -71,5 +70,12 @@ public class ViewController {
         return "redirect:/cart";
     }
 
+    @PostMapping("/cart/minus")
+    public String minusFromCart(@AuthenticationPrincipal UserDetails userDetails, Long cartItemId) {
+        if (!cartService.getCart(userDetails.getUsername()).getItems().isEmpty()) {
+            cartService.minusCartItem(userDetails.getUsername(), cartItemId, -1);
+        }
+        return "redirect:/cart";
+    }
 
 }

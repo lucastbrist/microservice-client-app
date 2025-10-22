@@ -7,9 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.Arrays;
-import java.util.List;
-
 @Service
 public class ItemService {
 
@@ -18,36 +15,15 @@ public class ItemService {
     RestTemplate restTemplate;
 
 
-    public List<Item> getAllItems() {
+    public Item[] getAllItems() {
         ResponseEntity<Item[]> response =
                 restTemplate.getForEntity(
                         "http://ITEM-MICROSERVICE/item", Item[].class);
         if (response.getStatusCode().is2xxSuccessful()
                 && response.getBody() != null) {
-            return Arrays.asList(response.getBody());
+            return response.getBody();
         } else {
             return null;
         }
     }
-
-//    @Autowired
-//    EurekaClient eurekaClient;
-//
-//    public List<Item> getAllItems() {
-//
-//
-//        InstanceInfo instance =
-//                eurekaClient.getNextServerFromEureka(
-//                        "ITEM-MICROSERVICE", false);
-//
-//        ResponseEntity<Item[]> response =
-//                restTemplate.getForEntity(
-//                        instance.getHomePageUrl().concat("item"), Item[].class);
-//        if (response.getStatusCode().is2xxSuccessful()
-//                && response.getBody() != null) {
-//            return Arrays.asList(response.getBody());
-//        } else {
-//            return null;
-//        }
-//    }
 }
